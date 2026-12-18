@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حسابك · معنى</title>
+<meta name="description" content="الدخول لحسابك على معنى بكود يوصلك على الإيميل.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#a8452a">
+<link rel="canonical" href="https://maana-translation.pages.dev/account">
+<link rel="alternate" hreflang="ar" href="https://maana-translation.pages.dev/account">
+<link rel="alternate" hreflang="en" href="https://maana-translation.pages.dev/account-en">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="30" height="30" role="img" aria-label="معنى — علامة سهمين متعاكسين، رمز الترجمة بين لغتين">
+        <rect width="64" height="64" rx="16" fill="#a8452a"/>
+        <g stroke="#fbf3e8" stroke-width="4.5" stroke-linecap="round" fill="#fbf3e8">
+          <line x1="15" y1="24.5" x2="45" y2="24.5"/>
+          <path d="M53 24.5 L44 19.5 L44 29.5 Z" stroke="none"/>
+          <line x1="49" y1="40.5" x2="19" y2="40.5"/>
+          <path d="M11 40.5 L20 35.5 L20 45.5 Z" stroke="none"/>
+        </g>
+      </svg>
+      <span class="brand-name">معنى</span>
+    </a>
+    <div class="header-end">
+      <a class="lang-switch" href="account-en.html" lang="en" hreflang="en">English</a>
+    </div>
+  </div>
+</header>
+<main id="main" class="section auth-section">
+  <div class="wrap">
+    <div class="auth-card">
+      <h1>حسابك على معنى</h1>
+      <p class="auth-sub">ادخل بإيميلك وباسورد، أو اعمل حساب جديد في نفس الصفحة.</p>
+      <form id="auth-form" class="request-form" novalidate>
+        <label class="rf-field">
+          <span>الإيميل</span>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </label>
+        <label class="rf-field">
+          <span>الباسورد</span>
+          <input type="password" id="password" name="password" autocomplete="current-password" minlength="6" required>
+        </label>
+        <div class="auth-actions">
+          <button class="btn btn-primary" type="button" id="sign-in">دخول</button>
+          <button class="btn btn-ghost" type="button" id="sign-up">إنشاء حساب جديد</button>
+        </div>
+      </form>
+      <p class="rf-status" id="auth-status" role="status" aria-live="polite"></p>
+      <p class="auth-fine">لو نسيت الباسورد دلوقتي، ابعتلنا على الإيميل وهنساعدك.</p>
+    </div>
+  </div>
+</main>
+<script>
+window.MAANA_STRINGS = {
+  signingIn: "بندخل…",
+  creating: "بنعمل الحساب…",
+  badLogin: "الإيميل أو الباسورد مش صح.",
+  exists: "فيه حساب بالإيميل ده بالفعل. جرّب تدخل.",
+  shortPassword: "الباسورد لازم 6 حروف على الأقل.",
+  badEmail: "اكتب إيميل صحيح.",
+  checkEmail: "اتعمل الحساب. بص على إيميلك.",
+  error: "حصلت مشكلة:"
+};
+</script>
+<script src="assets/vendor/supabase.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/account.js"></script>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>{footer_text}</span>
+    <a href="/{lang_home}">{footer_link}</a>
+  </div>
+</footer>
+</body>
+</html>

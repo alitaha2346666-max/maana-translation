@@ -180,6 +180,7 @@
         <a href="#how">How it works</a>
         <a href="#contact">Contact</a>
       </nav>
+      <a class="nav-account" href="account-en.html">Account</a>
       <a class="lang-switch" href="/" lang="ar" hreflang="ar">العربية</a>
     </div>
   </div>
@@ -329,6 +330,9 @@
         <form class="request-form" action="https://formspree.io/f/xjyreryz" method="POST"
               data-msg-sending="Sending…"
               data-msg-ok="Got it. We'll get back to you soon."
+              data-msg-no-file="The estimate appears as soon as you choose a file."
+              data-msg-price="File size {size}: estimated {price}, and {first} for a first service with 70% off."
+              data-msg-manual="File size {size}: this needs a manual quote. Send the request and we'll come back with a number."
               data-msg-err="The request didn't send. Try again, or email us at the address above.">
           <div class="rf-grid">
             <label class="rf-field">
@@ -361,6 +365,18 @@
               <span>Deadline</span>
               <input type="text" name="deadline" placeholder="e.g. within a week">
             </label>
+          </div>
+          <div class="estimate">
+            <label class="rf-field">
+              <span>Text size: choose the file to see the estimated price</span>
+              <input type="file" id="estimate-file">
+            </label>
+            <p class="estimate-price" id="estimate-price" aria-live="polite">The estimate appears as soon as you choose a file.</p>
+            <p class="estimate-note">Bands: up to 1 MB $10 · 1 to 5 MB $15 · 5 to 20 MB $25 · over 20 MB a manual quote. The number is an estimate from the file size, because size is a rough proxy for how much text there is, not an exact measure.</p>
+            <p class="estimate-note">The file itself is not sent from this form. Once you send the request, attach it from your account page or email it with the request number.</p>
+            <input type="hidden" name="file_name" id="file-name-field">
+            <input type="hidden" name="file_size" id="file-size-field">
+            <input type="hidden" name="price_estimate" id="price-field">
           </div>
           <label class="rf-field">
             <span>What needs translating</span>

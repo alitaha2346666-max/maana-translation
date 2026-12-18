@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طلباتي · معنى</title>
+<meta name="description" content="طلباتك على معنى: ابعت طلب ترجمة وتابع حالته.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#a8452a">
+<link rel="canonical" href="https://maana-translation.pages.dev/dashboard">
+<link rel="alternate" hreflang="ar" href="https://maana-translation.pages.dev/dashboard">
+<link rel="alternate" hreflang="en" href="https://maana-translation.pages.dev/dashboard-en">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="30" height="30" role="img" aria-label="معنى — علامة سهمين متعاكسين، رمز الترجمة بين لغتين">
+        <rect width="64" height="64" rx="16" fill="#a8452a"/>
+        <g stroke="#fbf3e8" stroke-width="4.5" stroke-linecap="round" fill="#fbf3e8">
+          <line x1="15" y1="24.5" x2="45" y2="24.5"/>
+          <path d="M53 24.5 L44 19.5 L44 29.5 Z" stroke="none"/>
+          <line x1="49" y1="40.5" x2="19" y2="40.5"/>
+          <path d="M11 40.5 L20 35.5 L20 45.5 Z" stroke="none"/>
+        </g>
+      </svg>
+      <span class="brand-name">معنى</span>
+    </a>
+    <div class="header-end">
+      <a class="lang-switch" href="dashboard-en.html" lang="en" hreflang="en">English</a>
+    </div>
+  </div>
+</header>
+<main id="main" class="section auth-section">
+  <div class="wrap">
+    <div class="dash-head">
+      <div>
+        <h1>طلباتي</h1>
+        <p class="auth-sub">مسجّل دخول بحساب <span id="who"></span></p>
+      </div>
+      <button class="btn btn-ghost" type="button" id="sign-out">خروج</button>
+    </div>
+
+    <p class="admin-badge" id="admin-bar" hidden>انت داخل كمسؤول: بتشوف كل الطلبات وتقدر تغيّر حالة أي طلب.</p>
+
+    <div class="auth-card">
+      <h2>طلب ترجمة جديد</h2>
+      <form id="order-form" class="request-form" novalidate>
+        <div class="rf-grid">
+          <label class="rf-field">
+            <span>الخدمة</span>
+            <select id="service" required>
+              <option value="">اختار الخدمة</option>
+              <option>ترجمة مستندات إنجليزي عربي</option>
+              <option>ترجمة نصوص أدبية إنجليزي عربي</option>
+              <option>مراجعة وتحرير</option>
+              <option>مراجعة تعريب</option>
+            </select>
+          </label>
+          <label class="rf-field">
+            <span>اتجاه الترجمة</span>
+            <select id="direction" required>
+              <option value="">اختار الاتجاه</option>
+              <option>من العربي للإنجليزي</option>
+              <option>من الإنجليزي للعربي</option>
+            </select>
+          </label>
+          <label class="rf-field">
+            <span>الموعد المطلوب</span>
+            <input type="text" id="deadline" placeholder="مثال: خلال أسبوع">
+          </label>
+          <label class="rf-field">
+            <span>ملف (اختياري، لحد 10 ميجا)</span>
+            <input type="file" id="file">
+          </label>
+        </div>
+        <label class="rf-field">
+          <span>تفاصيل النص</span>
+          <textarea id="note" rows="4" required placeholder="نوع النص، عدد الكلمات أو الصفحات، وأي ملاحظات."></textarea>
+        </label>
+        <button class="btn btn-primary" type="submit">ابعت الطلب</button>
+      </form>
+    </div>
+
+    <h2 class="orders-title">الطلبات</h2>
+    <div id="orders-list" class="orders-grid"></div>
+    <p class="rf-status" id="dash-status" role="status" aria-live="polite"></p>
+  </div>
+</main>
+
+<script>
+window.MAANA_STRINGS = {
+  sending: "بنبعت الطلب…",
+  orderSent: "وصلنا طلبك. هنراجعه ونرد عليك.",
+  saved: "اتحفظت الحالة.",
+  noOrders: "مفيش طلبات لسه.",
+  error: "حصلت مشكلة:",
+  fileTooBig: "الملف أكبر من 10 ميجا. ابعت ملف أصغر.",
+  deadline: "الموعد",
+  file: "الملف المرفق",
+  changeStatus: "الحالة",
+  statuses: { new: "جديد", quoted: "اتبعت عرض سعر", in_progress: "شغال عليه", delivered: "اتسلّم", cancelled: "ملغي" }
+};
+</script>
+<script src="assets/vendor/supabase.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/dashboard.js"></script>
+</body>
+</html>

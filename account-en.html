@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your account · Maana</title>
+<meta name="description" content="Sign in to your Maana account with a code sent to your email.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#a8452a">
+<link rel="canonical" href="https://maana-translation.pages.dev/account-en">
+<link rel="alternate" hreflang="ar" href="https://maana-translation.pages.dev/account">
+<link rel="alternate" hreflang="en" href="https://maana-translation.pages.dev/account-en">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="en.html">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="30" height="30" role="img" aria-label="Maana mark: two opposing arrows, the sign of translation between languages">
+        <rect width="64" height="64" rx="16" fill="#a8452a"/>
+        <g stroke="#fbf3e8" stroke-width="4.5" stroke-linecap="round" fill="#fbf3e8">
+          <line x1="15" y1="24.5" x2="45" y2="24.5"/>
+          <path d="M53 24.5 L44 19.5 L44 29.5 Z" stroke="none"/>
+          <line x1="49" y1="40.5" x2="19" y2="40.5"/>
+          <path d="M11 40.5 L20 35.5 L20 45.5 Z" stroke="none"/>
+        </g>
+      </svg>
+      <span class="brand-name">معنى</span>
+    </a>
+    <div class="header-end">
+      <a class="lang-switch" href="account.html" lang="ar" hreflang="ar">العربية</a>
+    </div>
+  </div>
+</header>
+<main id="main" class="section auth-section">
+  <div class="wrap">
+    <div class="auth-card">
+      <h1>Your Maana account</h1>
+      <p class="auth-sub">Sign in with your email and password, or create an account on the same page.</p>
+      <form id="auth-form" class="request-form" novalidate>
+        <label class="rf-field">
+          <span>Email</span>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </label>
+        <label class="rf-field">
+          <span>Password</span>
+          <input type="password" id="password" name="password" autocomplete="current-password" minlength="6" required>
+        </label>
+        <div class="auth-actions">
+          <button class="btn btn-primary" type="button" id="sign-in">Sign in</button>
+          <button class="btn btn-ghost" type="button" id="sign-up">Create an account</button>
+        </div>
+      </form>
+      <p class="rf-status" id="auth-status" role="status" aria-live="polite"></p>
+      <p class="auth-fine">If you forget the password for now, email us and we'll help.</p>
+    </div>
+  </div>
+</main>
+<script>
+window.MAANA_STRINGS = {
+  signingIn: "Signing in…",
+  creating: "Creating the account…",
+  badLogin: "That email or password is wrong.",
+  exists: "There's already an account with this email. Try signing in.",
+  shortPassword: "The password needs at least 6 characters.",
+  badEmail: "Enter a valid email address.",
+  checkEmail: "Account created. Check your email.",
+  error: "Something went wrong:"
+};
+</script>
+<script src="assets/vendor/supabase.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/account.js"></script>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>{footer_text}</span>
+    <a href="/{lang_home}">{footer_link}</a>
+  </div>
+</footer>
+</body>
+</html>

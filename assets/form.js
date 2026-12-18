@@ -46,4 +46,54 @@
         button.disabled = false;
       });
   });
+
+  // ---- price estimate from the chosen file's size ----
+  var fileInput = form.querySelector('#estimate-file');
+  var priceOut = form.querySelector('#estimate-price');
+  var nameField = form.querySelector('#file-name-field');
+  var sizeField = form.querySelector('#file-size-field');
+  var priceField = form.querySelector('#price-field');
+  var bands = [
+    { max: 1 * 1024 * 1024, price: 10 },
+    { max: 5 * 1024 * 1024, price: 15 },
+    { max: 20 * 1024 * 1024, price: 25 },
+    { max: Infinity, price: null }
+  ];
+
+  function fmtMoney(value) {
+    return '$' + (value % 1 === 0 ? value : value.toFixed(2).replace(/0$/, ''));
+  }
+
+  function fmtSize(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+  }
+
+  if (fileInput) {
+    fileInput.addEventListener('change', function () {
+      var file = fileInput.files[0];
+      if (!file) {
+        priceOut.textContent = d.msgNoFile || '';
+        priceOut.className = 'estimate-price';
+        nameField.value = '';
+        sizeField.value = '';
+        priceField.value = '';
+        return;
+      }
+      var band = bands.filter(function (b) { return file.size <= b.max; })[0];
+      var first = band.price === null ? null : band.price * 0.3;
+      nameField.value = file.name;
+      sizeField.value = fmtSize(file.size) + ' (' + file.size + ' bytes)';
+      priceField.value = band.price === null
+        ? 'manual quote (' + fmtSize(file.size) + ')'
+        : fmtMoney(band.price) + ' standard / ' + fmtMoney(first) + ' first service';
+      priceOut.className = 'estimate-price estimate-price--set';
+      priceOut.textContent = band.price === null
+        ? (d.msgManual || '').replace('{size}', fmtSize(file.size))
+        : (d.msgPrice || '').replace('{size}', fmtSize(file.size))
+            .replace('{price}', fmtMoney(band.price))
+            .replace('{first}', fmtMoney(first));
+    });
+  }
 })();

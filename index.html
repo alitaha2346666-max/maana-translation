@@ -180,6 +180,7 @@
         <a href="#how">طريقة العمل</a>
         <a href="#contact">تواصل</a>
       </nav>
+      <a class="nav-account" href="account.html">حسابي</a>
       <a class="lang-switch" href="/en" lang="en" hreflang="en">English</a>
     </div>
   </div>
@@ -329,6 +330,9 @@
         <form class="request-form" action="https://formspree.io/f/xjyreryz" method="POST"
               data-msg-sending="بنبعت الطلب…"
               data-msg-ok="وصلنا طلبك، وهنرد عليك في أقرب وقت."
+              data-msg-no-file="السعر التقديري يظهر أول ما تختار ملف."
+              data-msg-price="حجم الملف {size}: السعر التقديري {price}، وأول خدمة {first} بخصم 70%."
+              data-msg-manual="حجم الملف {size}: محتاج عرض سعر يدوي، ابعت الطلب وهنرد عليك برقم."
               data-msg-err="الطلب مابعتش. جرّب تاني، أو ابعت على الإيميل اللي فوق.">
           <div class="rf-grid">
             <label class="rf-field">
@@ -361,6 +365,18 @@
               <span>الموعد المطلوب</span>
               <input type="text" name="deadline" placeholder="مثال: خلال أسبوع">
             </label>
+          </div>
+          <div class="estimate">
+            <label class="rf-field">
+              <span>حجم النص: اختار الملف لمعرفة السعر التقديري</span>
+              <input type="file" id="estimate-file">
+            </label>
+            <p class="estimate-price" id="estimate-price" aria-live="polite">السعر التقديري يظهر أول ما تختار ملف.</p>
+            <p class="estimate-note">الشرائح: لحد 1 ميجا 10 دولار · من 1 لـ 5 ميجا 15 دولار · من 5 لـ 20 ميجا 25 دولار · أكبر من 20 ميجا بعرض سعر يدوي. الرقم تقديري من حجم الملف، لأن الحجم مؤشر تقريبي لكمية النص مش قياس دقيق.</p>
+            <p class="estimate-note">الملف نفسه مش بيتبعت من الفورم ده. بعد ما تبعت الطلب، ارفعه من صفحة حسابك أو ابعته على الإيميل ومعاه رقم الطلب.</p>
+            <input type="hidden" name="file_name" id="file-name-field">
+            <input type="hidden" name="file_size" id="file-size-field">
+            <input type="hidden" name="price_estimate" id="price-field">
           </div>
           <label class="rf-field">
             <span>تفاصيل النص</span>
