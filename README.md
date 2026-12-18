@@ -10,7 +10,7 @@ A one-page site for an Arabic ↔ English translation service: documents and lit
 - تسعير واضح: 10 دولار للخدمة الواحدة، وعرض إطلاق بخصم 70% على أول خدمة (3 دولار).
 - التواصل من خلال الفورم في الصفحة، أو الإيميل والتليفون وفودافون كاش وLinkedIn.
 - الموقع ثابت بالكامل: HTML وCSS وجافاسكريبت بسيط، من غير أي build أو أدوات.
-- الخطوط مستضافة مع الموقع (IBM Plex Sans Arabic، رخصة SIL OFL)، فمفيش أي طلب لخدمات خارجية.
+- الخطوط مستضافة مع الموقع (IBM Plex Sans Arabic، رخصة SIL OFL)، والطلب الخارجي الوحيد هو سكربت تحليلات Rampify (من غير كوكيز).
 
 ## English
 
@@ -18,7 +18,7 @@ A one-page site for an Arabic ↔ English translation service: documents and lit
 - Clear pricing: $10 per service, with a launch offer of 70% off the first service ($3).
 - Contact through the form on the page, or by email, phone, Vodafone Cash or LinkedIn.
 - Fully static: plain HTML, CSS and a small script. No build step, no framework.
-- Fonts are self-hosted (IBM Plex Sans Arabic, SIL OFL), so the page makes no third-party requests.
+- Fonts are self-hosted (IBM Plex Sans Arabic, SIL OFL), and the only third-party request is the cookie-free Rampify analytics script.
 
 ## Structure
 
