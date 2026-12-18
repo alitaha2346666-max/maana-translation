@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maana-translation.pages.dev/sitemap.xml
