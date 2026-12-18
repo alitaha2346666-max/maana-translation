@@ -1,0 +1,28 @@
+name: IndexNow ping
+
+# كل ما ترفع تعديل على الموقع، بنبلّغ Bing وYandex وغيرهم عشان يفهرسوه بسرعة (مجاني).
+on:
+  push:
+    branches: [main]
+    paths:
+      - "*.html"
+      - "sitemap.xml"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Submit URLs to IndexNow
+        run: |
+          curl -fsS -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d '{
+              "host": "maana-translation.pages.dev",
+              "key": "70671e40dd354ef638f17868fec7d0d6",
+              "keyLocation": "https://maana-translation.pages.dev/70671e40dd354ef638f17868fec7d0d6.txt",
+              "urlList": [
+                "https://maana-translation.pages.dev/",
+                "https://maana-translation.pages.dev/en"
+              ]
+            }'

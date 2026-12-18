@@ -1,0 +1,45 @@
+name: Weekly marketing checklist
+
+# كل اثنين بيفتح Issue جديدة فيها مهام الأسبوع، فتفضل ماشي بانتظام من غير ما تفتكر.
+on:
+  schedule:
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  create-issue:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create the weekly issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          WEEK=$(date +%G-W%V)
+          gh label create weekly --color 0E8A16 --force
+          gh issue create \
+            --title "مهام الأسبوع $WEEK" \
+            --body "$(cat <<'EOF'
+          ## نشر
+          - [ ] بوست على فيسبوك في جروب مناسب (اقرأ قواعد الجروب الأول)
+          - [ ] بوست أو تعليق مفيد على LinkedIn
+          - [ ] فيديو قصير (Reels / TikTok / Shorts) بفكرة "قبل وبعد"
+          - [ ] رد على أي سؤال ترجمة في مجتمع مناسب (Reddit أو Quora) من غير سبام
+
+          ## بروفايلات
+          - [ ] حدّث بروفايل Upwork / Fiverr / مستقل برابط الموقع
+          - [ ] اطلب تقييم من آخر عميل
+
+          ## الموقع
+          - [ ] راجع نتيجة Site health في تبويب Actions
+          - [ ] راجع Google Search Console: كلمات البحث والصفحات غير المفهرسة
+          - [ ] حسّن عنوان أو وصف صفحة واحدة بناءً على الأرقام
+
+          ## قياس
+          - [ ] سجّل عدد الزيارات والطلبات الأسبوع ده
+          EOF
+          )" \
+            --label "weekly"
